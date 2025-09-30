@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "450551570472",
+    "project_id": "real-time-chat-app-1db60",
+    "storage_bucket": "real-time-chat-app-1db60.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:450551570472:android:b88cf8f3b5dfd72c54951d",
+        "android_client_info": {
+          "package_name": "com.example.task_2_real_time_chat_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAP5hY_gxyU3YIaZ9C8xuNV4WR-okaLMbA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
