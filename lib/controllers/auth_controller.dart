@@ -33,8 +33,8 @@ class AuthController extends GetxController {
         Get.offAllNamed(AppRoutes.login);
       }
     } else {
-      if (Get.currentRoute != AppRoutes.main) {
-        Get.offAllNamed(AppRoutes.main);
+      if (Get.currentRoute != AppRoutes.profile) {
+        Get.offAllNamed(AppRoutes.profile);
       }
     }
     if (!_isInitialized.value) {
@@ -111,6 +111,20 @@ class AuthController extends GetxController {
     } catch (e) {
       _error.value = e.toString();
       Get.snackbar('Error', "Failed to Sign Out");
+    } finally {
+      _isLoading.value = false;
+    }
+  }
+
+  Future<void> deleteAccount() async {
+    try {
+      _isLoading.value = true;
+      await _authService.deleteAccount();
+      _userModel.value = null;
+      Get.offAllNamed(AppRoutes.login);
+    } catch (e) {
+      _error.value = e.toString();
+      Get.snackbar("Error", "Failed to Delete Account");
     } finally {
       _isLoading.value = false;
     }

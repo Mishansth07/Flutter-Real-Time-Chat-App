@@ -39,17 +39,12 @@ class _SplashViewState extends State<SplashView>
   }
 
   void _checkAuthAndNavigate() async {
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
 
-    final authController = Get.put(AuthController(), permanent: true);
-
-    await Future.delayed(Duration(milliseconds: 500));
+    final authController = Get.find<AuthController>();
 
     if (authController.isAuthenticated) {
-      // Get.offAllNamed(AppRoutes.main);
-      // we dont have main page for now
-      // for handling authenticated error causing splash screen looping
-      Get.offAllNamed(AppRoutes.login);
+      Get.offAllNamed(AppRoutes.profile);
     } else {
       Get.offAllNamed(AppRoutes.login);
     }

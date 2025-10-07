@@ -1,15 +1,24 @@
 import 'package:get/get.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:task_2_real_time_chat_app/controllers/auth_controller.dart';
+import 'package:task_2_real_time_chat_app/controllers/profile_controller.dart';
 import 'package:task_2_real_time_chat_app/routes/app_routes.dart';
 import 'package:task_2_real_time_chat_app/views/auth/forgot_password_view.dart';
 import 'package:task_2_real_time_chat_app/views/auth/login_view.dart';
+import 'package:task_2_real_time_chat_app/views/auth/profile_view.dart';
 import 'package:task_2_real_time_chat_app/views/auth/splash_view.dart';
 import 'package:task_2_real_time_chat_app/views/register_view.dart';
 
 class AppPages {
   static const initial = AppRoutes.splash;
   static final routes = [
-    GetPage(name: AppRoutes.splash, page: () => const SplashView()),
+    GetPage(
+      name: AppRoutes.splash,
+      page: () => const SplashView(),
+      binding: BindingsBuilder(() {
+        Get.put(AuthController(), permanent: true);
+      }),
+    ),
     GetPage(name: AppRoutes.login, page: () => const LoginView()),
     GetPage(name: AppRoutes.register, page: () => const RegisterView()),
     GetPage(
@@ -28,13 +37,13 @@ class AppPages {
     //     Get.put(MainController());
     //   }),
     // ),
-    // GetPage(
-    //   name: AppRoutes.profile,
-    //   page: () => const ProfileView(),
-    //   binding: BindingsBuilder(() {
-    //     Get.put(ProfileController());
-    //   }),
-    // ),
+    GetPage(
+      name: AppRoutes.profile,
+      page: () => const ProfileView(),
+      binding: BindingsBuilder(() {
+        Get.put(ProfileController());
+      }),
+    ),
     // GetPage(
     //   name: AppRoutes.chat,
     //   page: () => const ChatView(),
